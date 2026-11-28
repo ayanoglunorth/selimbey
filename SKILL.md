@@ -1,19 +1,32 @@
 ---
 name: selimbey
-description: Designs, builds, redesigns, and reviews user interfaces for web, mobile, and desktop (screens, pages, dashboards, forms, components, design systems, accessibility and responsive audits). Carries a compact design baseline so ordinary UI work needs no other skill, and routes to installed specialists (Taste, Impeccable, UI UX Pro Max, motion, image, brand) only when a task needs their depth. Use for any UI/UX request, including "make it look better", "review this screen", "redesign", "landing page", or "fix the layout". Not for backend-only work.
+description: Use when designing, building, redesigning, restyling, polishing or reviewing any user interface (screens, pages, landing pages, dashboards, forms, components, design systems, responsive or accessibility audits) on web, mobile or desktop, or when the user says "make it look better", "looks generic", "looks AI-made", "redesign" or "fix the layout". Not for backend-only work.
 ---
 
 # Selimbey
 
-Selimbey is a design baseline plus a router. It does ordinary interface work itself, cheaply, and hands specific jobs to an installed specialist so their long instructions are loaded only when they pay off.
+Selimbey is a design baseline plus a gate. Small fixes stay inside the baseline. Anything that sets or changes how a surface looks must first load the installed specialist that owns that look. A baseline-only result for those jobs is the generic, templated output users complain about.
 
 ## Workflow
 
 1. **Inspect first.** Read the brief, then the product: stack, component library, tokens, icon set, existing screens, and any `PRODUCT.md`, `DESIGN.md`, or design-system files. Keep product facts, behavior, copy, and brand rules unless the request is a redesign. Ask only when a missing fact blocks the work (for example, no product name); otherwise state your reading in one line and continue.
 2. **Design read** (new or redesigned surfaces only). One line: audience, surface mode, tone, density, motion level. Pick one coherent direction.
-3. **Route.** Open at most one Selimbey reference from the table below. Then apply the companion rules in [companions.md](references/companions.md) to decide whether a specialist is warranted.
-4. **Build or edit** in the project's own stack. Cover every state the component can reach.
-5. **Verify once.** Run the checks in [quality.md](references/quality.md#verification), fix all findings together, confirm once, stop.
+3. **Specialist gate.** Decide with the table below, then load the specialist before writing any UI code. In Claude Code load it with the Skill tool; elsewhere read its entry `SKILL.md` in full. A mention or a summary from memory is not a load. Rules and details: [companions.md](references/companions.md). Open at most one Selimbey reference besides it.
+4. **Receipt.** Before the first edit, send one line: `Selimbey: taste ✓ · impeccable – (no audit) · ui-ux-pro-max ✗ (not installed)`. `✓` only after the load returned, `–` with the reason when the gate did not call for it, `✗` when not installed. Send it once per task.
+5. **Build or edit** in the project's own stack, following the specialist's own run. Cover every state the component can reach.
+6. **Verify once.** Run the checks in [quality.md](references/quality.md#verification), fix all findings together, confirm once, stop.
+
+## Specialist gate
+
+| Task | Load first |
+| --- | --- |
+| New, redesigned or restyled page, landing page, portfolio, product site, or an open "make it look good" brief | `design-taste-frontend` |
+| New or redesigned app screen or dashboard (Operate mode) | `design-taste-frontend` if installed, otherwise `impeccable` |
+| Review, audit, critique, polish, simplify, accessibility or responsive hardening of an existing UI | `impeccable` |
+| A palette, font pairing, style name, chart type or stack-specific UI rule is needed | `ui-ux-pro-max` (search only, not the whole file) |
+| Single-component fix, copy, state or accessibility fix, UI bug | none: baseline only, receipt reads `none (small change)` |
+
+If the user names a skill, that skill wins. If the specialist is not installed, say so in the receipt, continue with the baseline, and commit to a direction before coding: name the font pair, the palette roles and one signature detail. Never install during a design task.
 
 ## Surface modes
 
@@ -58,7 +71,7 @@ Pick the mode from the requested surface, not the product: a tool's landing page
 The baseline above is the cheap path. Load more only when it changes the result:
 
 1. SKILL.md only: small fixes and ordinary components.
-2. Plus one Selimbey reference: most tasks.
-3. Plus one specialist: only per [companions.md](references/companions.md). Read its entry file and only the sub-reference or command the task needs, not its whole tree.
+2. Plus one Selimbey reference: audits, systems, native work.
+3. Plus one specialist: whenever the gate table calls for it. Read its entry file and only the sub-reference or command the task needs, not its whole tree.
 
-Never load two direction-setting specialists for the same surface.
+Never load two direction-setting specialists for the same surface. `design-taste-frontend-v1`, `gpt-taste` and `stitch-design-taste` are older or alternative styles: use them only when the user names them.

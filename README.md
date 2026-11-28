@@ -17,7 +17,7 @@ The main skill is self-contained. It opens supporting references only when a tas
 - It treats a pricing page, a dashboard and an article differently, because it matches the work to its surface first.
 - It builds on the project's own components, tokens, icons and styling.
 - It checks the states and viewports the changed interface actually reaches.
-- It uses an installed specialist's full instructions when you name that specialist or ask for its particular method or output.
+- For new, redesigned or restyled interfaces it first loads the installed specialist that owns the look (Taste Skill, Impeccable), then prints a one-line receipt of what it loaded. Small fixes stay on its own baseline.
 
 ## Installation
 
@@ -92,14 +92,14 @@ The terminal installer offers three independent choices:
 
 Choose any combination or skip them all. The installer uses the project's documented terminal method where one exists for the selected agent, and reports unsupported pairs with a link to manual instructions. Impeccable's global install provides the skill; its edit hooks are project-specific on some agents. UI UX Pro Max needs Python 3 when its search script runs.
 
-During ordinary UI work, Selimbey uses an available specialist when the user names it or requests its particular method or output. It reads that skill's complete instructions and follows the applicable workflow. It does not install companions as part of a design task.
+A gate table in `SKILL.md` decides which specialist a task needs. Selimbey loads it (Skill tool in Claude Code, full `SKILL.md` read elsewhere), follows its workflow, and starts with a receipt such as `Selimbey: taste ✓ · impeccable – (no audit) · ui-ux-pro-max ✗ (not installed)`. If a required specialist is missing it says so, commits to a direction, and continues. It does not install companions as part of a design task.
 
 ## How it works
 
 1. Read the brief and inspect the product if one exists.
 2. Match the work to its surface: **Persuade** for marketing, **Operate** for tools and dashboards, **Read** for content, or **Experience** for portfolios and galleries.
-3. Open the one reference that fits the job (build, redesign, visual direction, native, quality). Ordinary work stays inside the compact baseline in `SKILL.md`.
-4. Hand off to an installed specialist (Taste, Impeccable, UI UX Pro Max, motion, image) only when its depth is needed, per the router in `references/companions.md`; read only the part of it the task needs.
+3. Apply the specialist gate: new or restyled surfaces load Taste, audits and polish load Impeccable, lookups use UI UX Pro Max. Small fixes stay inside the baseline in `SKILL.md`.
+4. Print the one-line receipt, then build in the project's stack, following the specialist's own run and, if needed, one Selimbey reference.
 5. Verify once: widths, themes, keyboard, states, reduced motion, console.
 
 [SKILL.md](SKILL.md) contains the entrypoint and routing table. Guidance in `references/` is loaded only when its situation applies. `agents/openai.yaml` defines display metadata and automatic invocation policy.

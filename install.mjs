@@ -87,7 +87,7 @@ export async function install({ agents: targets, companions: selected = [], exis
     for (const name of [project, ...selected]) {
       if (exists(name, agent)) { results.push({ name, agent, status: 'already installed' }); continue; }
       const commands = name === project
-        ? [['npx', ['-y', 'skills@latest', 'add', `ayanoglunorth/${project}`, '--skill', project, '-a', agent, '-g', '-y']]]
+        ? [['npx', ['-y', 'skills@latest', 'add', `ayanoglunorth/${project}`, '--skill', project, '-a', agent, '-g', '-y', '--copy']]]
         : steps(name, agent);
       if (!commands) { results.push({ name, agent, status: 'manual step' }); continue; }
       try {

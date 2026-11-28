@@ -20,6 +20,7 @@ test('all selected agents receive the main skill and selected native companions'
   assert.equal(results.find(x => x.name === 'ui-ux-pro-max' && x.agent === 'gemini-cli').status, 'unverified');
   assert.equal(calls.filter(([, args]) => args.includes('ayanoglunorth/selimbey')).length, 2);
   assert.ok(calls.some(([, args]) => args.includes('--providers=codex')));
+  assert.ok(calls.filter(([, args]) => args.includes('ayanoglunorth/selimbey')).every(([, args]) => args.includes('--copy')));
 });
 
 test('existing install is skipped, and no companion is installed when none selected', async () => {
