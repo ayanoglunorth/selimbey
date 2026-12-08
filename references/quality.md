@@ -31,7 +31,7 @@ Review task flow and accessibility first, then responsive behavior and content h
 
 ## Verification
 
-Run this once after the change, collect every finding, fix them together, then confirm once.
+Run this once after the change, collect every finding, fix them together, then confirm once. If a loaded specialist already rendered and checked the page, follow its tool rules: skip what it covered and check the rest from the code.
 
 1. **Run it.** Start the dev server or open the file and look at the rendered result, not only the code. If nothing can be rendered, say so and review the code against this list.
 2. **Widths.** 320, 375, 768, 1280, and any breakpoint where the layout changes. Check overflow, clipped text, and content under fixed bars. Zoom to 200% and confirm reflow.

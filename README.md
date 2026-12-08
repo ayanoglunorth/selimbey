@@ -17,7 +17,7 @@ The main skill is self-contained. It opens supporting references only when a tas
 - It treats a pricing page, a dashboard and an article differently, because it matches the work to its surface first.
 - It builds on the project's own components, tokens, icons and styling.
 - It checks the states and viewports the changed interface actually reaches.
-- For new, redesigned or restyled interfaces it first loads the installed specialist that owns the look (Taste Skill, Impeccable), then prints a one-line receipt of what it loaded. Small fixes stay on its own baseline.
+- For new, redesigned or restyled interfaces it first loads the installed specialist that owns the look (Taste Skill for public web pages, Impeccable for app and native UI), then prints a one-line receipt of what it loaded. Small fixes stay on its own baseline.
 
 ## Installation
 
@@ -36,7 +36,7 @@ npx -y github:ayanoglunorth/selimbey --agent claude-code,codex --companion impec
 npx -y github:ayanoglunorth/selimbey --agent codex --all-companions --dry-run
 ```
 
-`--list` prints valid agent and companion ids. After each install the installer checks that the skill folder exists and reports `unverified` instead of `installed` when it cannot find it. Use `--dry-run` to preview commands without installing and `--help` for usage. On npm 12 or newer, add `--allow-git=root` after `npx` if npm blocks a GitHub package with `EALLOWGIT`.
+`--list` prints valid agent and companion ids, `--doctor` reports what is installed or `outdated`, and `--update` reinstalls Selimbey over an old copy. After each install the installer checks that the skill folder exists and reports `unverified` instead of `installed` when it cannot find it. Use `--dry-run` to preview commands without installing and `--help` for usage. On npm 12 or newer, add `--allow-git=root` after `npx` if npm blocks a GitHub package with `EALLOWGIT`.
 
 For a standard skill-only installation without companion selection:
 
@@ -54,7 +54,7 @@ For an existing Skills CLI installation:
 npx skills@latest update selimbey -g
 ```
 
-The interactive installer skips existing skill folders. For a manual Codex install, clone this repository into `~/.agents/skills/selimbey` and restart Codex. Other agents use their own skill directories.
+The installer skips existing skill folders unless you pass `--update`. For a manual Codex install, clone this repository into `~/.agents/skills/selimbey` and restart Codex. Other agents use their own skill directories.
 
 ## Usage
 
@@ -98,7 +98,7 @@ A gate table in `SKILL.md` decides which specialist a task needs. Selimbey loads
 
 1. Read the brief and inspect the product if one exists.
 2. Match the work to its surface: **Persuade** for marketing, **Operate** for tools and dashboards, **Read** for content, or **Experience** for portfolios and galleries.
-3. Apply the specialist gate: new or restyled surfaces load Taste, audits and polish load Impeccable, lookups use UI UX Pro Max. Small fixes stay inside the baseline in `SKILL.md`.
+3. Apply the specialist gate: new or restyled public web pages load Taste; app, dashboard and native UI, audits and polish load Impeccable; lookups use UI UX Pro Max. Small fixes stay inside the baseline in `SKILL.md`.
 4. Print the one-line receipt, then build in the project's stack, following the specialist's own run and, if needed, one Selimbey reference.
 5. Verify once: widths, themes, keyboard, states, reduced motion, console.
 

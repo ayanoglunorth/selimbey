@@ -20,3 +20,9 @@ test('every reference linked from SKILL.md exists', () => {
 test('companions.md names no script that the specialists dropped', () => {
   assert.doesNotMatch(companions, /draw\.mjs|inspect\.mjs|app-screens\.md/);
 });
+
+test('Taste is limited to public web pages and the description claims the entry point', () => {
+  assert.match(skill, /public web sites only/);
+  assert.match(skill, /^description: .*entry point for interface design and loads the design specialists/m);
+  assert.doesNotMatch(companions, /app-frame/);
+});
